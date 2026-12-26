@@ -1,0 +1,219 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url(../fonts/montserrat.woff2) format('woff2');
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url(../fonts/bebas-neue.woff2) format('woff2');
+}
+
+:root {
+    --red: #DF2318;
+    --teal: #085871;
+    --slate: #29414B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--teal);
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    margin: 0;
+    height: 720vh;
+    color: #fff;
+    font: 300 17px/1.45 'Montserrat', sans-serif;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#stage,
+#poster,
+#veil {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+}
+
+#stage {
+    cursor: grab;
+}
+
+.held #stage {
+    cursor: grabbing;
+}
+
+#poster,
+#veil {
+    pointer-events: none;
+}
+
+#veil {
+    opacity: 0;
+}
+
+.credits {
+    font: 6.9px 'Bebas Neue', sans-serif;
+    text-anchor: middle;
+}
+
+nav {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 14px 16px;
+}
+
+a,
+button {
+    font: 600 15px/1.2 'Montserrat', sans-serif;
+    color: #fff;
+}
+
+nav a,
+nav button {
+    padding: 9px 6px;
+    border: 0;
+    background: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav a:hover,
+nav button:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+#hint {
+    position: fixed;
+    right: 22px;
+    bottom: 20px;
+    margin: 0;
+    font-weight: 600;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.dream {
+    position: fixed;
+    left: clamp(20px, 5vw, 72px);
+    bottom: clamp(24px, 7vh, 72px);
+    max-width: 19em;
+    opacity: 0;
+    text-shadow: 0 0 18px #16262d, 0 0 5px #16262d;
+    transition: opacity .35s;
+    pointer-events: none;
+}
+
+.dream.shown {
+    opacity: 1;
+}
+
+.dream h2 {
+    margin: 0 0 10px;
+    font-size: clamp(32px, 4.6vw, 62px);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.dream p {
+    margin: 0;
+}
+
+.dream .do {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.last.shown a,
+.last.shown button {
+    pointer-events: auto;
+}
+
+.last a,
+.last button {
+    text-shadow: none;
+    display: inline-block;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 0;
+    background: var(--red);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.last a {
+    background: #fff;
+    color: var(--slate);
+}
+
+#nogl {
+    display: none;
+}
+
+.flat #nogl {
+    display: block;
+    position: fixed;
+    inset: 42% 24px auto;
+    text-align: center;
+}
+
+.flat {
+    height: 100vh;
+}
+
+.flat #hint,
+.flat nav {
+    display: none;
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-aspect-ratio: 3/4) {
+    nav {
+        flex-direction: row;
+        left: 0;
+        justify-content: space-between;
+    }
+
+    #hint {
+        right: 0;
+        left: 0;
+        text-align: center;
+    }
+
+    .dream {
+        right: 20px;
+    }
+}

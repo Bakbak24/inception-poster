@@ -1,0 +1,109 @@
+/* The way from the 2024 poster into the 2026 one. The poster itself is as it was. */
+@font-face {
+    font-family: Montserrat;
+    src: url(remastered/fonts/montserrat.woff2) format('woff2');
+    font-weight: 100 900;
+}
+
+#totem {
+    position: fixed;
+    right: 22px;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 0;
+    background: none;
+    font: 600 16px/1.2 Montserrat, sans-serif;
+    color: #29414B;
+    cursor: pointer;
+}
+
+#totem svg {
+    width: 104px;
+    height: 117px;
+    overflow: visible;
+    transform-origin: 50% 98%;
+    animation: sway 1.9s linear infinite;
+}
+
+#totem:hover svg {
+    animation-duration: .9s;
+}
+
+#totem:focus-visible {
+    outline: 3px solid #DF2318;
+    outline-offset: 2px;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(5deg) scaleY(.985); }
+    25% { transform: rotate(0deg) scaleY(1); }
+    50% { transform: rotate(-5deg) scaleY(.985); }
+    75% { transform: rotate(0deg) scaleY(.96); }
+}
+
+/* You are awake: here it does fall over */
+#totem.fallen svg {
+    animation: topple 1.5s cubic-bezier(.6, 0, .7, 1) both;
+}
+
+@keyframes topple {
+    0% { transform: rotate(4deg); }
+    20% { transform: rotate(-9deg); }
+    42% { transform: rotate(15deg); }
+    60% { transform: rotate(-20deg); }
+    85% { transform: rotate(-66deg); }
+    92% { transform: rotate(-60deg); }
+    100% { transform: rotate(-65deg); }
+}
+
+body {
+    transition: background-color .7s;
+}
+
+body.asleep {
+    background: #085871;
+}
+
+.asleep #totem {
+    color: #fff;
+}
+
+.asleep #totem svg {
+    animation-duration: .22s;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    #totem {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 6px;
+        flex-direction: row;
+    }
+
+    #totem svg {
+        width: 58px;
+        height: 65px;
+    }
+}
+
+/* No margin left next to the poster: float beside him instead */
+@media (min-aspect-ratio: 60/100) and (max-aspect-ratio: 105/100) {
+    #totem {
+        right: calc(50% - 32vh);
+        top: 55%;
+        bottom: auto;
+        transform: none;
+        flex-direction: column;
+        color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #totem svg {
+        animation: none;
+    }
+}

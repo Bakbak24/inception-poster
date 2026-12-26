@@ -14,7 +14,7 @@
         }, 5000);
     }
 
-    totem.addEventListener('click', () => {
+    document.getElementById('totem-spin').addEventListener('click', () => {
         if (busy) return;
         busy = true;
         totem.classList.remove('fallen');

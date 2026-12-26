@@ -1398,10 +1398,13 @@
 
 
     <!-- Added in 2026: the second sketch, and the way into the dream -->
-    <button id="totem" type="button">
-        <span id="totem-text">Are you dreaming?</span>
-        <svg viewBox="0 0 160 180" fill="#DF2318" stroke="#DF2318" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M154.5 108L151 104L139 99L124 93.5L113 86L105 74L100 59L96 42L93 26L90.5 15L86.5 7.5L80 5L80 5L73.5 7.5L69.5 15L67 26L64 42L60 59L55 74L47 86L36 93.5L21 99L9 104L5.5 108Z" /><path d="M80 176L87 175L93 170L99 159L105 146L113 134L125 125L139 119L150 115.5L154.5 112.5L5.5 112.5L10 115.5L21 119L35 125L47 134L55 146L61 159L67 170L73 175L80 176Z" /></svg>
-    </button>
+    <div id="totem">
+        <p id="totem-text" aria-live="polite">Are you dreaming?</p>
+        <button id="totem-spin" type="button">
+            <svg viewBox="0 0 160 180" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M154.5 108L151 104L139 99L124 93.5L113 86L105 74L100 59L96 42L93 26L90.5 15L86.5 7.5L80 5L80 5L73.5 7.5L69.5 15L67 26L64 42L60 59L55 74L47 86L36 93.5L21 99L9 104L5.5 108Z" /><path d="M80 176L87 175L93 170L99 159L105 146L113 134L125 125L139 119L150 115.5L154.5 112.5L5.5 112.5L10 115.5L21 119L35 125L47 134L55 146L61 159L67 170L73 175L80 176Z" /></svg>
+            Spin the top
+        </button>
+    </div>
     <script src="totem.js"></script>
 </body>
 

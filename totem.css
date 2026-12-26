@@ -7,35 +7,57 @@
 
 #totem {
     position: fixed;
-    right: 22px;
-    bottom: 18px;
+    right: 28px;
+    bottom: 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 8px;
-    border: 0;
-    background: none;
-    font: 600 16px/1.2 Montserrat, sans-serif;
+    gap: 12px;
     color: #29414B;
+    font: 600 17px/1.2 Montserrat, sans-serif;
+}
+
+#totem-text {
+    margin: 0;
+}
+
+#totem-spin {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px 10px 18px;
+    border: 0;
+    background: #DF2318;
+    color: #fff;
+    font: inherit;
+    white-space: nowrap;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#totem-spin:hover {
+    background: #C41C12;
+}
+
+#totem-spin:active {
+    transform: translateY(2px);
+}
+
+#totem-spin:focus-visible {
+    outline: 3px solid #29414B;
+    outline-offset: 3px;
 }
 
 #totem svg {
-    width: 104px;
-    height: 117px;
+    width: 32px;
+    height: 36px;
     overflow: visible;
     transform-origin: 50% 98%;
     animation: sway 1.9s linear infinite;
 }
 
-#totem:hover svg {
+#totem-spin:hover svg {
     animation-duration: .9s;
-}
-
-#totem:focus-visible {
-    outline: 3px solid #DF2318;
-    outline-offset: 2px;
 }
 
 @keyframes sway {
@@ -47,6 +69,7 @@
 
 /* You are awake: here it does fall over */
 #totem.fallen svg {
+    transform-origin: 50% 62%;
     animation: topple 1.5s cubic-bezier(.6, 0, .7, 1) both;
 }
 
@@ -76,28 +99,39 @@ body.asleep {
     animation-duration: .22s;
 }
 
-@media (max-aspect-ratio: 1/1) {
-    #totem {
-        right: 50%;
-        transform: translateX(50%);
-        bottom: 6px;
-        flex-direction: row;
+/* Phone: the poster against the top edge, the button centred in the paper below it */
+@media (max-aspect-ratio: 60/100) {
+    body > svg {
+        align-self: flex-start;
+        height: auto;
+        transition: transform .7s ease-in-out;
     }
 
-    #totem svg {
-        width: 58px;
-        height: 65px;
+    .asleep > svg {
+        transform: translateY(calc((100vh - 141.1vw) / 2));
+        transform: translateY(calc((100lvh - 141.1vw) / 2));
+    }
+
+    #totem {
+        top: 141.1vw;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        justify-content: center;
+        transition: opacity .3s;
+    }
+
+    .asleep #totem {
+        opacity: 0;
     }
 }
 
-/* No margin left next to the poster: float beside him instead */
-@media (min-aspect-ratio: 60/100) and (max-aspect-ratio: 105/100) {
+/* No margin left next to the poster: beside him instead */
+@media (min-aspect-ratio: 60/100) and (max-aspect-ratio: 125/100) {
     #totem {
-        right: calc(50% - 32vh);
-        top: 55%;
+        right: calc(50% - 33vh);
+        top: 57%;
         bottom: auto;
-        transform: none;
-        flex-direction: column;
         color: #fff;
     }
 }

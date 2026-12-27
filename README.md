@@ -4,7 +4,7 @@ Een filmposter waar je in kunt vallen.
 
 ## Twee versies
 
-- **2024** staat in de root: de geanimeerde CSS-poster, precies zoals toen. Er staat nu een knop bij met een kleine tol: klik erop en je valt in slaap. Op een telefoon staat de poster tegen de bovenrand, met de knop eronder.
+- **2024** staat in de root: de geanimeerde CSS-poster, zoals toen, alleen met de namen juist gespeld. Er staat nu een knop bij met een kleine tol: klik erop en je valt in slaap. Op een telefoon staat de poster tegen de bovenrand, met de knop eronder.
 - **2026** staat in `remastered/`. Die opent als dezelfde platte poster en wordt 3D zodra je scrolt.
 
 ## Drie schetsen, drie dromen

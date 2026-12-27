@@ -4,11 +4,6 @@
     font-weight: 100 900;
 }
 
-@font-face {
-    font-family: 'Bebas Neue';
-    src: url(../fonts/bebas-neue.woff2) format('woff2');
-}
-
 :root {
     --red: #DF2318;
     --teal: #085871;
@@ -110,11 +105,6 @@ body {
 
 #veil {
     opacity: 0;
-}
-
-.credits {
-    font: 6.9px 'Bebas Neue', sans-serif;
-    text-anchor: middle;
 }
 
 nav {

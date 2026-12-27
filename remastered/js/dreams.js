@@ -96,12 +96,13 @@ export class Fall {
         const { root, joints } = this.man, loose = (1 - flat) * (calm ? .3 : 1);
         if (root.parent !== this.scene) this.scene.add(root);
         root.scale.setScalar(1);
-        root.position.set(Math.sin(time * 1.05) * 2.5, Math.cos(time * 1.05) * 2, 0);
+        const life = ramp(0, 1.6, time); // he starts in the pose of the printed poster
+        root.position.set(Math.sin(time * 1.05) * 2.5 * life, Math.cos(time * 1.05) * 2 * life, 0);
         root.rotation.set(-angle + Math.sin(time * .7) * .32 * loose, Math.sin(time * .53) * .42 * loose, Math.sin(time * .41) * .3 * loose);
-        this.man.flail(time, 1);
+        this.man.flail(time, life);
 
         /* camera: miles away with a long lens, which is what flat means */
-        const far = Math.exp(mix(Math.log(9000), Math.log(230), ramp(0, .5, T)));
+        const far = Math.exp(mix(Math.log(9000), Math.log(230), ramp(0, .5, T))) + 80000 * (1 - ramp(0, .12, T));
         const high = mix(Math.max(357, 253 / aspect), Math.max(300, 175 / aspect), tip);
         const yaw = pointer.x * .12 * tip, look = angle + pointer.y * .07 * tip;
         camera.position.set(Math.sin(yaw) * far * Math.cos(look), Math.sin(look) * far, Math.cos(look) * Math.cos(yaw) * far);

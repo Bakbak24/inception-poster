@@ -48,6 +48,53 @@ body {
     height: 100lvh;
 }
 
+/* The poster hangs in the middle of what you can see; the canvas also reaches behind the address bar */
+#poster {
+    height: 100vh;
+    height: 100svh;
+}
+
+#print {
+    --unit: min(100vw / 253, 100vh / 357);
+    --middle: 50vh;
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+    background: var(--teal);
+    pointer-events: none;
+}
+
+@supports (height: 100svh) {
+    #print {
+        --unit: min(100vw / 253, 100svh / 357);
+        --middle: 50svh;
+    }
+}
+
+#print svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(var(--middle) * 2);
+}
+
+/* Seven storeys of 149.5 units, 150 units a second: the speed of the 3D ones */
+#print #walls {
+    top: calc(var(--middle) - 448.5 * var(--unit));
+    left: calc(50% - 126.5 * var(--unit));
+    width: calc(253 * var(--unit));
+    height: calc(1046.5 * var(--unit));
+    will-change: transform;
+    animation: fall .99667s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(-14.28571%); }
+}
+
 #stage {
     cursor: grab;
 }
@@ -179,7 +226,7 @@ nav button:hover {
 .flat #nogl {
     display: block;
     position: fixed;
-    inset: 42% 24px auto;
+    inset: 12px 24px auto;
     text-align: center;
 }
 
@@ -215,5 +262,11 @@ nav button:hover {
 
     .dream {
         right: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #print #walls {
+        animation-duration: 2.8476s;
     }
 }

@@ -8,7 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const END = 5.7;            // how deep it goes, in screens of scrolling
 const INTO_TITLE = 2.8, INTO_LIGHT = 4.9;
 
-const poster = $('poster'), veil = $('veil'), hint = $('hint'), verdict = $('verdict');
+const stage = $('stage'), print = $('print'), poster = $('poster'), veil = $('veil'), hint = $('hint'), verdict = $('verdict');
 const captions = [...document.querySelectorAll('.dream')];
 const LINES = {
     spinning: 'Ten hours asleep, ten years down here.',
@@ -20,7 +20,7 @@ const LINES = {
 
 let renderer;
 try {
-    renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: true, powerPreference: 'high-performance' });
 } catch {
     document.body.classList.add('flat');
 }
@@ -35,14 +35,20 @@ function start() {
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let T = 0, level = 0, waking = 0, wokeFrom = 0;
 
+    // Measured from the page, not the window: on a phone those differ by the address bar.
+    // Resizing wipes the canvas, so only when something changed, and only right before drawing.
+    let size = '';
     const fit = () => {
+        const w = stage.clientWidth, h = stage.clientHeight, seen = parseFloat(getComputedStyle(poster).height) || h;
+        if (size === (size = [w, h, seen, ratio].join())) return;
         renderer.setPixelRatio(ratio);
-        renderer.setSize(innerWidth, innerHeight, false);
-        camera.aspect = innerWidth / innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / seen;
+        camera.setViewOffset(w, seen, 0, 0, w, h);
         shared.uDot.value = Math.max(3, 3.6 * ratio);
     };
-    addEventListener('resize', fit);
-    fit();
+    let stale = true;
+    addEventListener('resize', () => { stale = true; });
 
     const depth = () => clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * END;
     const dream = () => (T < INTO_TITLE ? fall : T < INTO_LIGHT ? corridor : limbo);
@@ -93,7 +99,7 @@ function start() {
 
     /* ------------------------------------------------------------- film */
 
-    let last = 0, sum = 0, frames = 0, clock = 0;
+    let last = 0, sum = 0, frames = 0, clock = 0, warm = 0;
     renderer.setAnimationLoop(now => {
         const dt = Math.min(.05, (now - last) / 1000 || .016), real = (now - last) / 1000;
         last = now;
@@ -101,13 +107,21 @@ function start() {
         shared.uTime.value = clock;
         for (const k of ['x', 'y']) pointer[k] += (pointer['t' + k] - pointer[k]) * (1 - Math.exp(-4 * dt));
 
+        // Two frames behind the printed poster to warm up, then take over exactly where it is
+        const swap = warm < 3 && ++warm === 3;
+        if (warm < 3 || swap) {
+            clock = sum = frames = 0;
+            const walls = $('walls').getAnimations()[0];
+            if (walls) shared.uFall.value = (walls.effect.getComputedTiming().progress || 0) * 149.5 - dt * 150;
+        }
+
         if (waking) {
             // The kick: let it fall over, then straight up through every dream
             waking += dt;
             const wait = wokeFrom > INTO_LIGHT ? .9 : .1;
             T = mix(wokeFrom, 0, ramp(wait, wait + 2.1, waking));
             if (waking > wait + 2.25) { waking = -1; renderer.setAnimationLoop(null); return leave(); }
-        } else T += (depth() - T) * (1 - Math.exp(-(calm ? 20 : 5) * dt));
+        } else if (warm === 3 && !swap) T += (depth() - T) * (1 - Math.exp(-(calm ? 20 : 5) * dt));
 
         const next = T < .3 ? 0 : T < INTO_TITLE ? 1 : T < INTO_LIGHT ? 2 : 3;
         if (next !== level) {
@@ -115,9 +129,11 @@ function start() {
             level = next;
         }
         const now3d = dream();
+        if (stale) { stale = false; fit(); }
         now3d.update(T, dt, clock, camera, pointer, camera.aspect, calm);
         camera.updateProjectionMatrix();
         renderer.render(now3d.scene, camera);
+        if (swap) print.remove();
         air(level === 0 ? .25 : level === 1 ? 1 : level === 2 ? .55 : .12, level === 3 ? clamp(limbo.energy) : 0);
 
         /* paper on top */
@@ -135,7 +151,7 @@ function start() {
 
         sum += real;
         if (++frames === 50) {
-            if (sum / 50 > .026 && ratio > .8) { ratio = Math.max(.75, ratio * .8); fit(); }
+            if (sum / 50 > .026 && ratio > .8) { ratio = Math.max(.75, ratio * .8); stale = true; }
             sum = frames = 0;
         }
     });
